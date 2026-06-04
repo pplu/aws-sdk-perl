@@ -15,6 +15,7 @@ package Paws::Net::RestXMLResponse;
         code => 'InvalidContent',
         request_id => '', #$request_id,
         http_status => $response->status,
+        body => '',
       ) if (not defined $data or $data eq '');
     
     my $xml = XML::Simple->new(
@@ -29,6 +30,7 @@ package Paws::Net::RestXMLResponse;
         code => 'InvalidContent',
         request_id => '', #$request_id,
         http_status => $response->status,
+        body => $data // '',
       );
     }
 
@@ -72,6 +74,7 @@ package Paws::Net::RestXMLResponse;
       request_id => $request_id,
       host_id => $host_id,
       http_status => $response->status,
+      body => $response->content // '',
     );
   }
 

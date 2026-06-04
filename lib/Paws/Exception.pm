@@ -22,4 +22,10 @@ package Paws::Exception;
     is => 'ro',
     isa => 'Int',
   );
+
+  has body => (
+    is        => 'ro',
+    isa       => 'Str',
+    predicate => 'has_body',
+  );
 1;

@@ -37,6 +37,7 @@ package Paws::Net::JsonResponse;
         code => 'InvalidContent',
         request_id => '',
         http_status => $response->status,
+        body => $response->content // '',
       );
     }
     return $struct;
@@ -68,6 +69,7 @@ package Paws::Net::JsonResponse;
       code => $code,
       request_id => $request_id,
       http_status => $response->status,
+      body => $response->content // '',
     );
   }
 
