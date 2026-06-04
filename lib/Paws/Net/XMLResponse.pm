@@ -24,6 +24,7 @@ package Paws::Net::XMLResponse;
         code => 'InvalidContent',
         request_id => '',
         http_status => $response->status,
+        body => '',
       );
     }
 
@@ -34,6 +35,7 @@ package Paws::Net::XMLResponse;
         code => 'InvalidContent',
         request_id => '', #$request_id,
         http_status => $response->status,
+        body => $response->content // '',
       );
     }
     return $struct;
@@ -86,6 +88,7 @@ package Paws::Net::XMLResponse;
       code => $code,
       request_id => $request_id,
       http_status => $response->status,
+      body => $response->content // '',
     );
   }
 
